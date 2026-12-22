@@ -13,7 +13,7 @@ dbRds: false
 
 image:
   repository: 10.212.154.85/prod_jute/jutesmart
-  tag: v3.6.9
+  tag: v3.6.8
   pullPolicy: Always
 
 nginx:
@@ -426,7 +426,7 @@ jobs:
 
   migrate:
     # jobName: ""
-    enabled: true
+    enabled: false
     siteName: "smart.jutecomm.gov.in"
     skipFailing: false
     backoffLimit: 0
