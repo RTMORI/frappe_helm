@@ -219,6 +219,42 @@ worker:
     initContainers: []
     sidecars: []
 
+  payment:
+    replicaCount: 1
+    autoscaling:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 3
+      targetCPU: 75
+      targetMemory: 75
+    resources: {}
+    nodeSelector: {}
+    tolerations: []
+    affinity: {}
+    livenessProbe:
+      override: false
+      probe: {}
+    readinessProbe:
+      override: false
+      probe: {}
+    envVars:
+      - name: REQUESTS_CA_BUNDLE
+        value: /etc/ssl/certs/ca-certificates.crt
+      - name: CURL_CA_BUNDLE
+        value: /etc/ssl/certs/ca-certificates.crt
+      - name: SSL_CERT_FILE
+        value: /etc/ssl/certs/ca-certificates.crt
+    extraVolumes:
+      - name: combined-ca-bundle
+        configMap:
+          name: combined-ca-bundle
+    extraVolumeMounts:
+      - name: combined-ca-bundle
+        mountPath: /etc/ssl/custom
+        readOnly: true
+    initContainers: []
+    sidecars: []
+
   scheduler:
     replicaCount: 1
     resources: {}
